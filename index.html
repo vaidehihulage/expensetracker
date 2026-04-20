@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker - Expense Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <header>
+        <h1>Personal Finance Tracker</h1>
+        <p class="subtitle">Manage your expenses with ease and stay in control of your finances</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- NAVIGATION TABS -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="add-expense">Add Expense</button>
+            <button class="tab-btn" data-tab="view-expenses">View Expenses</button>
+            <button class="tab-btn" data-tab="analytics">Analytics</button>
+        </nav>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="tab-content active">
+            <div class="dashboard-container">
+                <h2>Financial Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Spent</div>
+                        <div class="stat-value" id="totalSpent">₹0.00</div>
+                        <div class="stat-period">This Month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Expenses</div>
+                        <div class="stat-value" id="totalCount">0</div>
+                        <div class="stat-period">Count</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Average Expense</div>
+                        <div class="stat-value" id="avgExpense">₹0.00</div>
+                        <div class="stat-period">Per Transaction</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Highest Expense</div>
+                        <div class="stat-value" id="highestExpense">₹0.00</div>
+                        <div class="stat-period">Single Transaction</div>
+                    </div>
+                </div>
+
+                <div class="category-breakdown">
+                    <h3>Spending by Category</h3>
+                    <div id="categoryStats" class="category-stats"></div>
+                </div>
+
+                <div class="recent-expenses">
+                    <h3>Recent Expenses</h3>
+                    <div id="recentList" class="expense-list-mini"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADD EXPENSE SECTION -->
+        <section id="add-expense" class="tab-content">
+            <div class="form-container">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm" class="expense-form">
+                    <div class="form-group">
+                        <label for="expenseDate">Date *</label>
+                        <input type="date" id="expenseDate" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseCategory">Category *</label>
+                        <select id="expenseCategory" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="Food & Dining">🍔 Food & Dining</option>
+                            <option value="Transportation">🚗 Transportation</option>
+                            <option value="Shopping">🛒 Shopping</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                            <option value="Utilities">💡 Utilities</option>
+                            <option value="Health & Medical">🏥 Health & Medical</option>
+                            <option value="Education">📚 Education</option>
+                            <option value="Travel">✈️ Travel</option>
+                            <option value="Subscriptions">📱 Subscriptions</option>
+                            <option value="Other">📌 Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount (₹) *</label>
+                        <input type="number" id="expenseAmount" name="amount" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDescription">Description</label>
+                        <textarea id="expenseDescription" name="description" placeholder="Add notes about this expense..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expensePaymentMethod">Payment Method *</label>
+                        <select id="expensePaymentMethod" name="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="Cash">💵 Cash</option>
+                            <option value="Debit Card">💳 Debit Card</option>
+                            <option value="Credit Card">💳 Credit Card</option>
+                            <option value="Net Banking">🏦 Net Banking</option>
+                            <option value="UPI">📱 UPI</option>
+                            <option value="Wallet">👛 Wallet</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add Expense</button>
+                    <div id="formMessage" class="message hidden"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW EXPENSES SECTION -->
+        <section id="view-expenses" class="tab-content">
+            <div class="view-container">
+                <h2>My Expenses</h2>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="filterCategory">Filter by Category:</label>
+                        <select id="filterCategory">
+                            <option value="">All Categories</option>
+                            <option value="Food & Dining">🍔 Food & Dining</option>
+                            <option value="Transportation">🚗 Transportation</option>
+                            <option value="Shopping">🛒 Shopping</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                            <option value="Utilities">💡 Utilities</option>
+                            <option value="Health & Medical">🏥 Health & Medical</option>
+                            <option value="Education">📚 Education</option>
+                            <option value="Travel">✈️ Travel</option>
+                            <option value="Subscriptions">📱 Subscriptions</option>
+                            <option value="Other">📌 Other</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterSort">Sort by:</label>
+                        <select id="filterSort">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="highest">Highest Amount</option>
+                            <option value="lowest">Lowest Amount</option>
+                        </select>
+                    </div>
+
+                    <button id="exportBtn" class="btn-secondary">📥 Export to CSV</button>
+                    <button id="deleteAllBtn" class="btn-danger">🗑️ Clear All</button>
+                </div>
+
+                <div id="expensesList" class="expenses-table-container"></div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS SECTION -->
+        <section id="analytics" class="tab-content">
+            <div class="analytics-container">
+                <h2>Financial Analytics</h2>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Category Breakdown</h3>
+                        <div id="categoryChart" class="chart-container"></div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Payment Methods</h3>
+                        <div id="paymentChart" class="chart-container"></div>
+                    </div>
+                </div>
+
+                <div class="analytics-full">
+                    <h3>Monthly Summary</h3>
+                    <div id="monthlySummary" class="monthly-summary"></div>
+                </div>
+
+                <div class="analytics-full">
+                    <h3>Spending Trends</h3>
+                    <div id="spendingTrends" class="spending-trends"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Personal Finance Tracker | Manage your finances smartly</p>
+        <p id="dataInfo" class="data-info"></p>
+    </footer>
+
+    <!-- Modal for editing expense -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Expense</h2>
+            <form id="editForm" class="expense-form">
+                <input type="hidden" id="editId">
+                
+                <div class="form-group">
+                    <label for="editDate">Date *</label>
+                    <input type="date" id="editDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editCategory">Category *</label>
+                    <select id="editCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="Food & Dining">🍔 Food & Dining</option>
+                        <option value="Transportation">🚗 Transportation</option>
+                        <option value="Shopping">🛒 Shopping</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                        <option value="Utilities">💡 Utilities</option>
+                        <option value="Health & Medical">🏥 Health & Medical</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Travel">✈️ Travel</option>
+                        <option value="Subscriptions">📱 Subscriptions</option>
+                        <option value="Other">📌 Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editAmount">Amount (₹) *</label>
+                    <input type="number" id="editAmount" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDescription">Description</label>
+                    <textarea id="editDescription" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="editPaymentMethod">Payment Method *</label>
+                    <select id="editPaymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="Cash">💵 Cash</option>
+                        <option value="Debit Card">💳 Debit Card</option>
+                        <option value="Credit Card">💳 Credit Card</option>
+                        <option value="Net Banking">🏦 Net Banking</option>
+                        <option value="UPI">📱 UPI</option>
+                        <option value="Wallet">👛 Wallet</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
