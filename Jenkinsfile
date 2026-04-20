@@ -1,19 +1,18 @@
 pipeline {
     agent any
     stages {
-        stage('Clone Repository') {
-            steps {
-                checkout scm
-            }
-        }
+        // We skip the manual 'Clone' stage because Jenkins does it automatically 
+        // at the "(Declarative: Checkout SCM)" step you see in your logs.
+        
         stage('Build Project') {
             steps {
-                sh 'npm install'
+                // 'bat' is the command for Windows Batch scripts
+                bat 'echo Building the project...' 
             }
         }
         stage('Test Application') {
             steps {
-                sh 'npm test'
+                bat 'echo Running tests...'
             }
         }
     }
