@@ -1,0 +1,10 @@
+{
+  "name": "expensetracker",
+  "version": "1.0.0",
+  "description": "Expense Tracker App",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {}
+}
